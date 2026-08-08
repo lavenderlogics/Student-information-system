@@ -1,0 +1,19 @@
+course_code,title,credits,department,capacity
+CS-110,Intro to Programming,3,Computer Science,20
+CS-120,Data Structures,4,Computer Science,30
+CS-130,Databases,4,Computer Science,25
+CS-140,Operating Systems,4,Computer Science,25
+CS-150,Machine Learning,4,Computer Science,35
+MATH-110,Calculus I,3,Mathematics,30
+MATH-120,Linear Algebra,4,Mathematics,30
+MATH-130,Discrete Math,3,Mathematics,20
+MATH-140,Statistics,4,Mathematics,20
+PHYS-110,Mechanics,3,Physics,25
+PHYS-120,Electromagnetism,4,Physics,25
+PHYS-130,Thermodynamics,4,Physics,20
+ECON-110,Microeconomics,3,Economics,30
+ECON-120,Macroeconomics,4,Economics,25
+ECON-130,Econometrics,4,Economics,30
+BIO-110,Cell Biology,3,Biology,30
+BIO-120,Genetics,3,Biology,25
+BIO-130,Ecology,4,Biology,20

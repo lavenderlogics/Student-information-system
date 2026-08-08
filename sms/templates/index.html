@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Information System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="schema-mark">TABLE</span>
+    <h1>Student Information System</h1>
+  </div>
+  <div class="topbar-right">
+    <span class="pill" id="db-pill">student_information_system.db</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Stat rail -->
+  <section class="stat-rail" id="stat-rail" aria-label="Summary metrics">
+    <div class="stat-card"><span class="stat-label">students</span><span class="stat-value" id="stat-students">–</span></div>
+    <div class="stat-card"><span class="stat-label">courses</span><span class="stat-value" id="stat-courses">–</span></div>
+    <div class="stat-card"><span class="stat-label">instructors</span><span class="stat-value" id="stat-instructors">–</span></div>
+    <div class="stat-card"><span class="stat-label">enrollments</span><span class="stat-value" id="stat-enrollments">–</span></div>
+    <div class="stat-card accent"><span class="stat-label">avg gpa</span><span class="stat-value" id="stat-gpa">–</span></div>
+  </section>
+
+  <!-- Signature: schema / ER diagram -->
+  <section class="panel schema-panel">
+    <div class="panel-head">
+      <h2>Schema</h2>
+      <span class="panel-note">6 tables · 3NF normalized</span>
+    </div>
+    <div class="er-diagram" id="er-diagram" aria-hidden="true">
+      <div class="er-box" style="grid-area: dept">departments<span>dept_id · name · building</span></div>
+      <div class="er-box" style="grid-area: instr">instructors<span>instructor_id · dept_id (FK)</span></div>
+      <div class="er-box" style="grid-area: course">courses<span>course_id · dept_id (FK) · instructor_id (FK)</span></div>
+      <div class="er-box" style="grid-area: stud">students<span>student_id · class_year · gpa_cached</span></div>
+      <div class="er-box" style="grid-area: enr">enrollments<span>student_id (FK) · course_id (FK) · term</span></div>
+      <div class="er-box" style="grid-area: grade">grades<span>enrollment_id (FK) · letter_grade</span></div>
+      <svg class="er-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="17" y1="20" x2="17" y2="45" />
+        <line x1="17" y1="45" x2="50" y2="45" />
+        <line x1="50" y1="20" x2="50" y2="45" />
+        <line x1="17" y1="72" x2="50" y2="72" />
+        <line x1="50" y1="45" x2="50" y2="72" />
+        <line x1="82" y1="20" x2="82" y2="72" />
+        <line x1="82" y1="72" x2="50" y2="72" />
+        <line x1="50" y1="72" x2="50" y2="95" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Tabbed data tables -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Records</h2>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="students">Students</button>
+        <button class="tab" data-tab="courses">Course Roster</button>
+        <button class="tab" data-tab="leaderboard">GPA Leaderboard</button>
+        <button class="tab" data-tab="departments">Department GPA</button>
+      </div>
+    </div>
+
+    <div class="tab-controls" id="student-controls">
+      <input type="search" id="student-search" placeholder="Search name or student #…">
+      <select id="class-year-filter">
+        <option value="">All class years</option>
+        <option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table id="data-table">
+        <thead id="table-head"></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Live SQL console -->
+  <section class="panel console-panel">
+    <div class="panel-head">
+      <h2>Query Console</h2>
+      <span class="panel-note">SELECT-only · runs directly against SQLite</span>
+    </div>
+    <div class="chip-row" id="example-chips"></div>
+    <textarea id="sql-input" spellcheck="false" rows="4">SELECT s.first_name, s.last_name, s.class_year, s.gpa_cached
+FROM students s
+ORDER BY s.gpa_cached DESC
+LIMIT 10;</textarea>
+    <div class="console-actions">
+      <button id="run-query" class="btn-run">Run query</button>
+      <span id="query-status" class="query-status"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="console-table">
+        <thead id="console-head"></thead>
+        <tbody id="console-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
